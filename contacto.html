@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Escríbenos para resolver tus dudas o agendar una clase de prueba de tango o ballet.">
+  <title>Contáctanos · Atelier Academia de Baile</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- 1. Bootstrap 5.3.9 descargado en la carpeta css (no necesita internet) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- 2. Estilos propios: van DESPUÉS de Bootstrap para poder cambiarlo -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== BARRA DE NAVEGACIÓN (Navbar de Bootstrap, igual en las 5 páginas) ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-academia" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="marca">ATELIER</span>
+        <span class="marca-sub">Academia de baile</span>
+      </a>
+
+      <!-- Botón de tres rayas que aparece en pantallas pequeñas -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="productos.html">Clases</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contacto.html">Contáctanos</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Sitios de interés</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="https://www.idartes.gov.co/es/areas-artisticas/danza" target="_blank" rel="noopener">Idartes: danza en Bogotá</a></li>
+              <li><a class="dropdown-item" href="https://www.medellin.gov.co/es/secretaria-cultura-ciudadana/nos-mueve-la-cultura/festivales-y-encuentros/festival-internacional-de-tango-de-medellin/" target="_blank" rel="noopener">Festival Internacional de Tango de Medellín</a></li>
+              <li><a class="dropdown-item" href="https://www.incolballet.gov.co/" target="_blank" rel="noopener">Incolballet: ballet clásico en Cali</a></li>
+              <li><a class="dropdown-item" href="https://ich.unesco.org/es/RL/el-tango-00258" target="_blank" rel="noopener">El tango, patrimonio de la UNESCO</a></li>
+              <li><a class="dropdown-item" href="https://www.accademialascala.it/en/dance/ballet-school" target="_blank" rel="noopener">Escuela de ballet de La Scala (Milán)</a></li>
+              <li><a class="dropdown-item" href="https://sab.org/" target="_blank" rel="noopener">School of American Ballet (Nueva York)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <!-- Abre la ventana modal de inicio de sesión -->
+            <button type="button" class="btn btn-academia btn-sm" data-bs-toggle="modal" data-bs-target="#modalLogin">Iniciar sesión</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== ENCABEZADO DE LA PÁGINA ===== -->
+  <header class="encabezado encabezado-contacto fondo-oscuro">
+    <div class="container">
+      <p class="etiqueta">Contáctanos</p>
+      <h1 class="display-4">Hablemos de <em>baile</em></h1>
+      <p class="lead">Escríbenos para resolver tus dudas o agendar tu clase de prueba.</p>
+    </div>
+  </header>
+
+  <!-- ===== FORMULARIO Y DATOS DE CONTACTO ===== -->
+  <section class="seccion">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+
+        <!-- Formulario (Forms de Bootstrap). novalidate: la validación la maneja funciones.js -->
+        <div class="col-lg-7">
+          <div class="tarjeta-simple">
+            <p class="etiqueta">Escríbenos</p>
+            <h2 class="h3 mb-4">Envíanos un mensaje</h2>
+            <form id="formContacto" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="contactoNombre" class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="contactoNombre" minlength="3" autocomplete="name" required>
+                  <div class="invalid-feedback">Escribe tu nombre (mínimo 3 letras).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="contactoCorreo" class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="contactoCorreo" autocomplete="email" required>
+                  <div class="invalid-feedback">Escribe un correo válido, por ejemplo nombre@correo.com.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="contactoTelefono" class="form-label">Teléfono</label>
+                  <input type="tel" class="form-control" id="contactoTelefono" pattern="[0-9]{7,10}" autocomplete="tel" required>
+                  <div class="invalid-feedback">Escribe entre 7 y 10 números, sin espacios.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="contactoInteres" class="form-label">Me interesa</label>
+                  <select class="form-select" id="contactoInteres">
+                    <option>Tango</option>
+                    <option>Ballet</option>
+                    <option>Tango y ballet</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="contactoMensaje" class="form-label">Mensaje</label>
+                  <textarea class="form-control" id="contactoMensaje" rows="5" minlength="10" required></textarea>
+                  <div class="invalid-feedback">Escribe tu mensaje (mínimo 10 caracteres).</div>
+                </div>
+                <div class="col-12">
+                  <!-- Aquí aparece el aviso de "mensaje enviado" -->
+                  <div id="mensajeContacto" class="d-none" role="alert"></div>
+                  <button type="submit" class="btn btn-academia">Enviar mensaje</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Datos de contacto -->
+        <div class="col-lg-5">
+          <div class="info-contacto fondo-oscuro h-100">
+            <p class="etiqueta">Visítanos</p>
+            <h2 class="h3">Atelier · Academia de Baile</h2>
+            <ul class="lista-contacto">
+              <li><span>Dirección</span>El Poblado, Medellín, Colombia</li>
+              <li><span>Teléfono</span>+57 300 000 0000</li>
+              <li><span>Correo</span>contacto@atelierbaile.co</li>
+              <li><span>Horario de atención</span>Lunes a viernes: 2:00 p. m. a 9:00 p. m.<br>Sábados: 9:00 a. m. a 2:00 p. m.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PIE DE PÁGINA (igual en las 5 páginas) ===== -->
+  <footer class="pie fondo-oscuro">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="d-inline-block mb-3" href="index.html">
+            <span class="marca">ATELIER</span>
+            <span class="marca-sub">Academia de baile</span>
+          </a>
+          <p class="mb-0">Academia de tango y ballet en Medellín. Clases para todas las edades y niveles desde 2006.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 offset-lg-1">
+          <h3>Navegación</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Clases</a></li>
+            <li><a href="contacto.html">Contáctanos</a></li>
+            <li><a href="registro.html">Registro</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <h3>Contacto</h3>
+          <ul>
+            <li>El Poblado, Medellín</li>
+            <li>+57 300 000 0000</li>
+            <li class="text-break">contacto@atelierbaile.co</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie-final d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">© 2026 Atelier · Academia de Baile</p>
+        <p class="mb-0">Medellín, Colombia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== VENTANA MODAL: INICIO DE SESIÓN (Modal de Bootstrap, igual en las 5 páginas) ===== -->
+  <div class="modal fade" id="modalLogin" tabindex="-1" aria-labelledby="tituloLogin" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0 pt-4">
+          <div>
+            <p class="etiqueta mb-1">Área de estudiantes</p>
+            <h2 class="modal-title h3" id="tituloLogin">Iniciar sesión</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formLogin" novalidate>
+            <div class="mb-3">
+              <label for="loginUsuario" class="form-label">Usuario</label>
+              <input type="text" class="form-control" id="loginUsuario" autocomplete="username" required>
+              <div class="invalid-feedback">Escribe tu usuario.</div>
+            </div>
+            <div class="mb-4">
+              <label for="loginClave" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="loginClave" autocomplete="current-password" required>
+              <div class="invalid-feedback">Escribe tu contraseña.</div>
+            </div>
+            <div id="loginError" class="alert alert-danger d-none" role="alert">Usuario o contraseña incorrectos.</div>
+            <button type="submit" class="btn btn-academia w-100">Ingresar</button>
+          </form>
+        </div>
+        <div class="modal-footer border-0 justify-content-center pb-4">
+          <p class="small mb-0">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. JavaScript de Bootstrap 5.3.9 (incluye Popper, que usa el menú desplegable) -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- 2. JavaScript propio: va DESPUÉS porque usa Bootstrap -->
+  <script src="js/funciones.js"></script>
+</body>
+</html>

@@ -1,0 +1,742 @@
+/* =============================================================
+   ATELIER · Academia de Baile
+   Archivo: css/estilos.css  (estilos propios)
+   -------------------------------------------------------------
+   Este archivo se carga DESPUÉS de bootstrap.min.css. Por eso sus
+   reglas pueden cambiar lo que Bootstrap trae por defecto.
+
+   Índice
+    1. Fuentes (archivos locales de la carpeta fonts/)
+    2. Colores de la academia (variables)
+    3. Base: cuerpo, títulos y enlaces
+    4. Piezas que se repiten: secciones, etiquetas, botones y fotos
+    5. Barra de navegación
+    6. Carrusel principal (página de inicio)
+    7. Encabezado de las páginas internas
+    8. Tarjetas
+    9. Banda de invitación y galería
+   10. Formularios, ventana modal y tabla
+   11. Pie de página
+   12. Animaciones
+   13. Ajustes para tabletas y celulares (responsive)
+   ============================================================= */
+
+
+/* ---------- 1. FUENTES ---------- */
+/* @font-face le dice al navegador cómo se llama la fuente y dónde
+   está el archivo. Como los archivos están en la carpeta fonts/,
+   no se necesita internet para verlas. */
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/montserrat.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ---------- 2. COLORES DE LA ACADEMIA ---------- */
+/* Se escriben una sola vez y se usan en todo el archivo con var(--nombre). */
+:root {
+  --negro: #151216;        /* barra, pie de página y fondos oscuros */
+  --vino: #7d1d32;         /* color principal (tango): botones y detalles */
+  --vino-oscuro: #5f1525;  /* vino al pasar el mouse */
+  --rosa: #e8cbc5;         /* acento suave (ballet) */
+  --rosa-claro: #f7eeea;   /* fondo de algunas secciones */
+  --marfil: #fcf9f6;       /* fondo general de la página */
+  --texto: #3d373b;        /* color del texto normal */
+  --gris: #857c81;         /* textos secundarios */
+}
+
+
+/* ---------- 3. BASE ---------- */
+body {
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  font-size: 0.97rem;
+  line-height: 1.8;
+  color: var(--texto);
+  background-color: var(--marfil);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--negro);
+}
+
+/* Palabras destacadas en cursiva dentro de los títulos */
+h1 em, h2 em, h3 em {
+  color: var(--vino);
+}
+
+a {
+  color: var(--vino);
+}
+
+a:hover {
+  color: var(--vino-oscuro);
+}
+
+/* Al saltar a una sección (#ballet, #tango, #panel) el menú no tapa el título */
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* Zonas con fondo oscuro: texto claro y detalles en rosa */
+.fondo-oscuro {
+  color: rgba(255, 255, 255, 0.78);
+  background-color: var(--negro);
+}
+
+.fondo-oscuro h1,
+.fondo-oscuro h2,
+.fondo-oscuro h3 {
+  color: #fff;
+}
+
+.fondo-oscuro em,
+.fondo-oscuro .etiqueta {
+  color: var(--rosa);
+}
+
+
+/* ---------- 4. PIEZAS QUE SE REPITEN ---------- */
+.seccion {
+  padding: 6.5rem 0;
+}
+
+.seccion-rosa {
+  background-color: var(--rosa-claro);
+}
+
+/* Etiqueta pequeña encima de los títulos, con una línea delante */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--vino);
+}
+
+.etiqueta::before {
+  content: '';
+  width: 2.5rem;
+  height: 1px;
+  background-color: currentColor;
+}
+
+/* Párrafo de introducción (retoque de la clase .lead de Bootstrap) */
+.lead {
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+/* Botones: retoque de la clase .btn de Bootstrap (forma y tipo de letra) */
+.btn {
+  padding: 0.85rem 1.9rem;
+  border-radius: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.btn-sm {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.68rem;
+}
+
+/* Botón propio de la academia. Bootstrap 5.3 pinta sus botones con
+   variables (--bs-btn-...). Aquí solo cambiamos sus valores, así el
+   botón se ve bien normal, al pasar el mouse y al hacer clic. */
+.btn-academia {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--vino);
+  --bs-btn-border-color: var(--vino);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--vino-oscuro);
+  --bs-btn-hover-border-color: var(--vino-oscuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--vino-oscuro);
+  --bs-btn-active-border-color: var(--vino-oscuro);
+  --bs-btn-focus-shadow-rgb: 125, 29, 50;
+}
+
+/* Foto con un marco fino desplazado detrás (detalle elegante) */
+.foto-marco {
+  position: relative;
+}
+
+.foto-marco img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.foto-marco::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  right: -1.5rem;
+  bottom: -1.5rem;
+  left: 1.5rem;
+  border: 1px solid var(--vino);
+}
+
+/* Cifras de la presentación (años, estudiantes, maestros) */
+.cifra strong {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--vino);
+}
+
+.cifra span {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+/* Números grandes en cursiva (01, 02, 03...) */
+.numero {
+  margin-bottom: 0.75rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.8rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--vino);
+}
+
+
+/* ---------- 5. BARRA DE NAVEGACIÓN ---------- */
+.navbar-academia {
+  padding: 0.9rem 0;
+  background-color: var(--negro);
+}
+
+/* Logo hecho con texto: "ATELIER" + "Academia de baile" */
+.marca {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  color: #fff;
+}
+
+.marca-sub {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.56rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rosa);
+}
+
+.navbar-academia .nav-link {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.navbar-academia .nav-link:hover,
+.navbar-academia .nav-link.active {
+  color: var(--rosa);
+}
+
+/* Menú desplegable "Sitios de interés" */
+.dropdown-menu {
+  padding: 0.6rem 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.dropdown-item {
+  padding: 0.55rem 1.3rem;
+  font-size: 0.85rem;
+}
+
+.dropdown-item:active {
+  background-color: var(--vino);
+}
+
+
+/* ---------- 6. CARRUSEL PRINCIPAL ---------- */
+.hero .carousel-item {
+  height: calc(100svh - 85px);  /* toda la pantalla menos los 85 px de la barra de navegación */
+  min-height: 560px;
+}
+
+/* La foto llena todo el espacio sin deformarse */
+.hero .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Capa oscura encima de la foto para que el texto se lea bien */
+.hero .carousel-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(21, 18, 22, 0.9) 0%, rgba(21, 18, 22, 0.55) 50%, rgba(21, 18, 22, 0.15) 100%);
+}
+
+/* Retoque de .carousel-caption de Bootstrap: el texto va a la izquierda
+   y centrado de arriba a abajo (Bootstrap lo pone centrado y abajo) */
+.hero .carousel-caption {
+  top: 50%;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  z-index: 2;
+  padding: 0;
+  text-align: left;
+  transform: translateY(-50%);
+}
+
+.hero-texto {
+  max-width: 600px;
+}
+
+.hero-texto .lead {
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Mientras una diapositiva entra, su texto espera oculto; luego aparece
+   con la animación de la sección 12 */
+.hero .carousel-item:not(.active) .hero-texto {
+  opacity: 0;
+}
+
+
+/* ---------- 7. ENCABEZADO DE LAS PÁGINAS INTERNAS ---------- */
+.encabezado {
+  padding: 7rem 0 6rem;
+  text-align: center;
+  background-position: center;
+  background-size: cover;
+}
+
+.encabezado .lead {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Cada página usa una foto distinta, oscurecida con un degradado */
+.encabezado-nosotros {
+  background-image: linear-gradient(rgba(21, 18, 22, 0.72), rgba(21, 18, 22, 0.72)), url('../img/hero-clases.jpg');
+}
+
+.encabezado-clases {
+  background-image: linear-gradient(rgba(21, 18, 22, 0.72), rgba(21, 18, 22, 0.72)), url('../img/hero-ballet.jpg');
+}
+
+.encabezado-contacto {
+  background-image: linear-gradient(rgba(21, 18, 22, 0.72), rgba(21, 18, 22, 0.72)), url('../img/banda-tango.jpg');
+}
+
+.encabezado-registro {
+  background-image: linear-gradient(rgba(21, 18, 22, 0.72), rgba(21, 18, 22, 0.72)), url('../img/hero-tango.jpg');
+}
+
+
+/* ---------- 8. TARJETAS ---------- */
+/* Tarjetas de las disciplinas (inicio): foto con el texto encima */
+.tarjeta-disciplina {
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+}
+
+.tarjeta-disciplina .card-img {
+  border-radius: 0;
+  transition: transform 0.8s ease;
+}
+
+.tarjeta-disciplina:hover .card-img {
+  transform: scale(1.05);
+}
+
+/* Al pasar el mouse el texto conserva su color (sin esta regla,
+   a:hover lo pintaría de vino porque la tarjeta es un enlace) */
+.tarjeta-disciplina:hover {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tarjeta-disciplina .card-img-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(21, 18, 22, 0) 35%, rgba(21, 18, 22, 0.92) 100%);
+}
+
+.tarjeta-disciplina h3 {
+  font-size: 2.4rem;
+}
+
+.enlace-flecha {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rosa);
+}
+
+/* Tarjetas de las clases (página de clases) */
+.tarjeta-clase {
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 14px 34px rgba(21, 18, 22, 0.07);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tarjeta-clase:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 46px rgba(21, 18, 22, 0.13);
+}
+
+.tarjeta-clase .card-img-top {
+  border-radius: 0;
+}
+
+.tarjeta-clase .card-body {
+  padding: 2rem;
+}
+
+.detalles {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.detalles li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(21, 18, 22, 0.08);
+}
+
+.detalles span {
+  color: var(--gris);
+}
+
+.precio {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  color: var(--negro);
+}
+
+/* El signo $ va en Montserrat: Playfair lo dibuja con dos rayas */
+.moneda {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 300;
+}
+
+.precio small {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 0.75rem;
+  color: var(--gris);
+}
+
+/* Tarjeta sencilla con una línea de color arriba (misión, visión y formularios) */
+.tarjeta-simple {
+  padding: 3rem;
+  background-color: #fff;
+  border-top: 3px solid var(--vino);
+  box-shadow: 0 14px 34px rgba(21, 18, 22, 0.06);
+}
+
+
+/* ---------- 9. BANDA DE INVITACIÓN Y GALERÍA ---------- */
+.banda {
+  padding: 8rem 0;
+  text-align: center;
+  background-image: linear-gradient(rgba(21, 18, 22, 0.7), rgba(21, 18, 22, 0.7)), url('../img/banda-tango.jpg');
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;  /* la foto se queda quieta al bajar: efecto parallax */
+}
+
+.banda .lead {
+  max-width: 560px;
+  margin: 0 auto 2.2rem;
+}
+
+/* Galería: las fotos se ven casi en blanco y negro y toman color al pasar el mouse */
+.galeria img {
+  filter: grayscale(25%);
+  transition: filter 0.5s ease;
+}
+
+.galeria img:hover {
+  filter: grayscale(0%);
+}
+
+/* Flechas de la galería dentro de un círculo oscuro para que se vean sobre fotos claras */
+.galeria .carousel-control-prev-icon,
+.galeria .carousel-control-next-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: rgba(21, 18, 22, 0.65);
+  background-size: 45%;
+}
+
+
+/* ---------- 10. FORMULARIOS, VENTANA MODAL Y TABLA ---------- */
+.form-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--negro);
+}
+
+.form-control,
+.form-select {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-color: #e0d6d3;
+  border-radius: 0;
+}
+
+/* Retoque del foco: Bootstrap lo pinta azul; aquí usamos el vino de la academia */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--vino);
+  box-shadow: 0 0 0 0.2rem rgba(125, 29, 50, 0.15);
+}
+
+.modal-content {
+  border: 0;
+  border-radius: 0;
+  border-top: 4px solid var(--vino);
+}
+
+.modal-header,
+.modal-body,
+.modal-footer {
+  padding-right: 2rem;
+  padding-left: 2rem;
+}
+
+.tabla-academia th {
+  padding: 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tabla-academia td {
+  padding: 0.95rem 1rem;
+}
+
+/* Datos de contacto (recuadro oscuro de contacto.html) */
+.info-contacto {
+  padding: 3rem;
+}
+
+.lista-contacto {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-contacto li {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lista-contacto span {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rosa);
+}
+
+
+/* ---------- 11. PIE DE PÁGINA ---------- */
+.pie {
+  padding: 5rem 0 2rem;
+  font-size: 0.9rem;
+}
+
+.pie h3 {
+  margin-bottom: 1.25rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.pie ul {
+  padding: 0;
+  list-style: none;
+}
+
+.pie li {
+  margin-bottom: 0.6rem;
+}
+
+.pie a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: var(--rosa);
+}
+
+.pie-final {
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+}
+
+
+/* ---------- 12. ANIMACIONES ---------- */
+/* "aparecer": el elemento sube un poco mientras se vuelve visible */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* El texto del carrusel aparece cada vez que cambia la diapositiva,
+   una línea detrás de otra */
+.carousel-item.active .hero-texto > * {
+  animation: aparecer 0.9s ease both;
+}
+
+.carousel-item.active .hero-texto > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.carousel-item.active .hero-texto > *:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.carousel-item.active .hero-texto > *:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+/* El título de las páginas internas aparece al cargar la página */
+.encabezado .container > * {
+  animation: aparecer 0.9s ease both;
+}
+
+.encabezado .container > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.encabezado .container > *:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Si la persona pidió "reducir movimiento" en su sistema, se apagan */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- 13. TABLETAS Y CELULARES ---------- */
+/* Pantallas menores a 992 px (menú plegado) */
+@media (max-width: 991.98px) {
+  .navbar-academia .navbar-collapse {
+    padding: 1rem 0 0.5rem;
+  }
+
+  /* En el menú plegado, los enlaces largos pasan a la siguiente línea */
+  .dropdown-item {
+    white-space: normal;
+  }
+}
+
+/* Pantallas menores a 768 px (celulares) */
+@media (max-width: 767.98px) {
+  .seccion {
+    padding: 4.5rem 0;
+  }
+
+  .hero .carousel-item {
+    min-height: 500px;
+  }
+
+  /* En celular la capa oscura es pareja porque el texto ocupa todo el ancho */
+  .hero .carousel-item::after {
+    background: rgba(21, 18, 22, 0.62);
+  }
+
+  .encabezado {
+    padding: 4.5rem 0 4rem;
+  }
+
+  .banda {
+    padding: 5.5rem 0;
+    background-attachment: scroll;
+  }
+
+  .foto-marco::before {
+    top: 0.75rem;
+    right: -0.5rem;
+    bottom: -0.75rem;
+    left: 0.75rem;
+  }
+
+  .tarjeta-simple,
+  .info-contacto {
+    padding: 2rem 1.5rem;
+  }
+
+  .tarjeta-disciplina .card-img-overlay {
+    padding: 1.75rem;
+  }
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clases de ballet infantil, ballet clásico, tango de salón y tango escenario en Medellín.">
+  <title>Clases · Atelier Academia de Baile</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- 1. Bootstrap 5.3.9 descargado en la carpeta css (no necesita internet) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- 2. Estilos propios: van DESPUÉS de Bootstrap para poder cambiarlo -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== BARRA DE NAVEGACIÓN (Navbar de Bootstrap, igual en las 5 páginas) ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-academia" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="marca">ATELIER</span>
+        <span class="marca-sub">Academia de baile</span>
+      </a>
+
+      <!-- Botón de tres rayas que aparece en pantallas pequeñas -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="productos.html">Clases</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contáctanos</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Sitios de interés</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="https://www.idartes.gov.co/es/areas-artisticas/danza" target="_blank" rel="noopener">Idartes: danza en Bogotá</a></li>
+              <li><a class="dropdown-item" href="https://www.medellin.gov.co/es/secretaria-cultura-ciudadana/nos-mueve-la-cultura/festivales-y-encuentros/festival-internacional-de-tango-de-medellin/" target="_blank" rel="noopener">Festival Internacional de Tango de Medellín</a></li>
+              <li><a class="dropdown-item" href="https://www.incolballet.gov.co/" target="_blank" rel="noopener">Incolballet: ballet clásico en Cali</a></li>
+              <li><a class="dropdown-item" href="https://ich.unesco.org/es/RL/el-tango-00258" target="_blank" rel="noopener">El tango, patrimonio de la UNESCO</a></li>
+              <li><a class="dropdown-item" href="https://www.accademialascala.it/en/dance/ballet-school" target="_blank" rel="noopener">Escuela de ballet de La Scala (Milán)</a></li>
+              <li><a class="dropdown-item" href="https://sab.org/" target="_blank" rel="noopener">School of American Ballet (Nueva York)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <!-- Abre la ventana modal de inicio de sesión -->
+            <button type="button" class="btn btn-academia btn-sm" data-bs-toggle="modal" data-bs-target="#modalLogin">Iniciar sesión</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== ENCABEZADO DE LA PÁGINA ===== -->
+  <header class="encabezado encabezado-clases fondo-oscuro">
+    <div class="container">
+      <p class="etiqueta">Clases y servicios</p>
+      <h1 class="display-4">Nuestras <em>clases</em></h1>
+      <p class="lead">Programas de tango y ballet para todas las edades y niveles.</p>
+    </div>
+  </header>
+
+  <!-- ===== CLASES DE BALLET (Grid: texto + 2 Cards) ===== -->
+  <section id="ballet" class="seccion">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-4">
+          <p class="etiqueta">Ballet</p>
+          <h2 class="display-6">Técnica, postura y <em>gracia</em></h2>
+          <p>Clases con barra, centro y diagonales al ritmo de la música clásica. Desde el primer día trabajamos la postura, la flexibilidad y la expresión.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 tarjeta-clase">
+            <img src="img/clase-ballet-infantil.jpg" class="card-img-top" alt="Maestra corrigiendo la postura de una niña en la barra">
+            <div class="card-body">
+              <p class="etiqueta mb-2">De 4 a 10 años</p>
+              <h3 class="card-title h4">Ballet infantil</h3>
+              <p class="card-text">Juegos, música y las bases de la técnica clásica en un ambiente alegre y seguro.</p>
+              <ul class="detalles">
+                <li><span>Horario</span> Mar y jue · 4:00 p. m.</li>
+                <li><span>Duración</span> 60 minutos</li>
+                <li><span>Nivel</span> Inicial</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="precio mb-0"><span class="moneda">$</span>140.000 <small>/ mes</small></p>
+                <a href="contacto.html" class="btn btn-academia btn-sm">Inscribirme</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 tarjeta-clase">
+            <img src="img/clase-ballet-clasico.jpg" class="card-img-top" alt="Maestra acompañando a una bailarina en arabesque">
+            <div class="card-body">
+              <p class="etiqueta mb-2">Jóvenes y adultos</p>
+              <h3 class="card-title h4">Ballet clásico</h3>
+              <p class="card-text">Técnica clásica completa, desde principiante hasta avanzado, con trabajo de puntas.</p>
+              <ul class="detalles">
+                <li><span>Horario</span> Lun y mié · 6:30 p. m.</li>
+                <li><span>Duración</span> 90 minutos</li>
+                <li><span>Nivel</span> Todos</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="precio mb-0"><span class="moneda">$</span>170.000 <small>/ mes</small></p>
+                <a href="contacto.html" class="btn btn-academia btn-sm">Inscribirme</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLASES DE TANGO ===== -->
+  <section id="tango" class="seccion seccion-rosa">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-4">
+          <p class="etiqueta">Tango</p>
+          <h2 class="display-6">Conexión, abrazo y <em>pasión</em></h2>
+          <p>Aprende a bailar en pareja: el abrazo, la caminata y la improvisación al ritmo del bandoneón. No necesitas venir con pareja.</p>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 tarjeta-clase">
+            <img src="img/clase-tango-salon.jpg" class="card-img-top" alt="Pareja de tango abrazada frente a una puerta de madera">
+            <div class="card-body">
+              <p class="etiqueta mb-2">Principiantes</p>
+              <h3 class="card-title h4">Tango de salón</h3>
+              <p class="card-text">El abrazo, la caminata y los primeros pasos para bailar en una milonga.</p>
+              <ul class="detalles">
+                <li><span>Horario</span> Mar y jue · 7:00 p. m.</li>
+                <li><span>Duración</span> 90 minutos</li>
+                <li><span>Nivel</span> Inicial</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="precio mb-0"><span class="moneda">$</span>160.000 <small>/ mes</small></p>
+                <a href="contacto.html" class="btn btn-academia btn-sm">Inscribirme</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 tarjeta-clase">
+            <img src="img/clase-tango-escenario.jpg" class="card-img-top" alt="Pareja de tango haciendo una figura de escenario">
+            <div class="card-body">
+              <p class="etiqueta mb-2">Con experiencia</p>
+              <h3 class="card-title h4">Tango escenario</h3>
+              <p class="card-text">Figuras, giros y coreografías para presentarse en muestras y festivales.</p>
+              <ul class="detalles">
+                <li><span>Horario</span> Sábados · 10:00 a. m.</li>
+                <li><span>Duración</span> 2 horas</li>
+                <li><span>Nivel</span> Avanzado</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center">
+                <p class="precio mb-0"><span class="moneda">$</span>190.000 <small>/ mes</small></p>
+                <a href="contacto.html" class="btn btn-academia btn-sm">Inscribirme</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERÍA (Carousel de Bootstrap con 3 fotos por diapositiva) ===== -->
+  <section class="seccion">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="etiqueta">Galería</p>
+        <h2 class="display-6">Momentos en el <em>salón</em></h2>
+      </div>
+
+      <div id="carruselGaleria" class="carousel slide galeria" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row g-3">
+              <div class="col-6 col-md-4"><img src="img/galeria-1.jpg" class="img-fluid" alt="Pareja de tango bajo unos arcos de piedra"></div>
+              <div class="col-6 col-md-4"><img src="img/galeria-2.jpg" class="img-fluid" alt="Zapatillas de punta de una bailarina, en blanco y negro"></div>
+              <div class="col-md-4 d-none d-md-block"><img src="img/galeria-3.jpg" class="img-fluid" alt="Maestra y alumna practicando en la barra"></div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row g-3">
+              <div class="col-6 col-md-4"><img src="img/galeria-4.jpg" class="img-fluid" alt="Pareja de tango iluminada con luz roja"></div>
+              <div class="col-6 col-md-4"><img src="img/galeria-5.jpg" class="img-fluid" alt="Bailarinas estirando en el piso del salón"></div>
+              <div class="col-md-4 d-none d-md-block"><img src="img/galeria-6.jpg" class="img-fluid" alt="Bailarina haciendo un split junto a la ventana"></div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselGaleria" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselGaleria" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BANDA DE INVITACIÓN ===== -->
+  <section class="banda fondo-oscuro">
+    <div class="container">
+      <p class="etiqueta">¿Tienes dudas?</p>
+      <h2 class="display-5">Te ayudamos a elegir tu <em>clase</em></h2>
+      <p class="lead">Escríbenos y te recomendamos el grupo ideal según tu edad y tu experiencia.</p>
+      <a href="contacto.html" class="btn btn-academia">Contáctanos</a>
+    </div>
+  </section>
+
+  <!-- ===== PIE DE PÁGINA (igual en las 5 páginas) ===== -->
+  <footer class="pie fondo-oscuro">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="d-inline-block mb-3" href="index.html">
+            <span class="marca">ATELIER</span>
+            <span class="marca-sub">Academia de baile</span>
+          </a>
+          <p class="mb-0">Academia de tango y ballet en Medellín. Clases para todas las edades y niveles desde 2006.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 offset-lg-1">
+          <h3>Navegación</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Clases</a></li>
+            <li><a href="contacto.html">Contáctanos</a></li>
+            <li><a href="registro.html">Registro</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <h3>Contacto</h3>
+          <ul>
+            <li>El Poblado, Medellín</li>
+            <li>+57 300 000 0000</li>
+            <li class="text-break">contacto@atelierbaile.co</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie-final d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">© 2026 Atelier · Academia de Baile</p>
+        <p class="mb-0">Medellín, Colombia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== VENTANA MODAL: INICIO DE SESIÓN (Modal de Bootstrap, igual en las 5 páginas) ===== -->
+  <div class="modal fade" id="modalLogin" tabindex="-1" aria-labelledby="tituloLogin" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0 pt-4">
+          <div>
+            <p class="etiqueta mb-1">Área de estudiantes</p>
+            <h2 class="modal-title h3" id="tituloLogin">Iniciar sesión</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formLogin" novalidate>
+            <div class="mb-3">
+              <label for="loginUsuario" class="form-label">Usuario</label>
+              <input type="text" class="form-control" id="loginUsuario" autocomplete="username" required>
+              <div class="invalid-feedback">Escribe tu usuario.</div>
+            </div>
+            <div class="mb-4">
+              <label for="loginClave" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="loginClave" autocomplete="current-password" required>
+              <div class="invalid-feedback">Escribe tu contraseña.</div>
+            </div>
+            <div id="loginError" class="alert alert-danger d-none" role="alert">Usuario o contraseña incorrectos.</div>
+            <button type="submit" class="btn btn-academia w-100">Ingresar</button>
+          </form>
+        </div>
+        <div class="modal-footer border-0 justify-content-center pb-4">
+          <p class="small mb-0">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. JavaScript de Bootstrap 5.3.9 (incluye Popper, que usa el menú desplegable) -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- 2. JavaScript propio: va DESPUÉS porque usa Bootstrap -->
+  <script src="js/funciones.js"></script>
+</body>
+</html>
